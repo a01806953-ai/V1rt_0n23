@@ -9,7 +9,7 @@ Búsquedas y filtros: ver [CLAUDE.md](CLAUDE.md). Las estrellas y fechas son las
 | Interfaz | [centau/vide](https://github.com/centau/vide) | 378 | 2026-10-26 | MIT | **Recomendado** |
 | Interfaz | [dphfox/Fusion](https://github.com/dphfox/Fusion) | 840 | 2026-02-02 | MIT | Alternativa (salió en la búsqueda ampliada) |
 | Interfaz | [SirMallard/Iris](https://github.com/SirMallard/Iris) | 377 | 2026-10-19 | MIT | Alternativa, de estilo inmediato |
-| Guardar datos | [MadStudioRoblox/ProfileStore](https://github.com/MadStudioRoblox/ProfileStore) | 386 | 2025-07-31 | Apache-2.0 | No pasa el filtro de 12 meses. Recomendado como excepción, falta aprobarla |
+| Guardar datos | [MadStudioRoblox/ProfileStore](https://github.com/MadStudioRoblox/ProfileStore) | 386 | 2025-07-31 | Apache-2.0 | **Aprobado** por el dueño como excepción al filtro de 12 meses (commit revisado `45c9847`) |
 | Utilidades | [Sleitnick/RbxUtil](https://github.com/Sleitnick/RbxUtil) | 489 | 2026-11-21 | MIT | Opcional (repo conocido, fuera de las búsquedas) |
 | Avatar y catálogo | (ninguno) | | | | 0 resultados. Usar las APIs oficiales de Roblox |
 

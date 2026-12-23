@@ -28,6 +28,8 @@ Filtros para aceptar un repo:
 4. Se lee el código antes de instalarlo. Se descarta si usa `require(<número>)`,
    `loadstring`, `getfenv` o manda datos a un servidor externo sin explicarlo.
 
+Excepción aprobada: ProfileStore, aunque su último cambio es de julio de 2025.
+
 Entregar por cada necesidad: máximo 3 opciones con enlace, estrellas, fecha del
 último cambio, licencia y una recomendación.
 
