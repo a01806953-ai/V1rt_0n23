@@ -1,0 +1,8 @@
+# Generados
+build/
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+roblox.yml
+sourcemap.json

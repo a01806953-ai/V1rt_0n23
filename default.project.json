@@ -1,0 +1,26 @@
+{
+  "name": "desfile",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" },
+      "Vendor": {
+        "$className": "Folder",
+        "vide": { "$path": "vendor/vide" }
+      }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "src/server" },
+      "Vendor": {
+        "$className": "Folder",
+        "ProfileStore": { "$path": "vendor/ProfileStore/ProfileStore.luau" },
+        "MusterRound": { "$path": "vendor/muster/src/server/Round" }
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/client" }
+      }
+    }
+  }
+}
