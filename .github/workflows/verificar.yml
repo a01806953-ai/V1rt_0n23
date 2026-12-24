@@ -1,0 +1,58 @@
+name: Verificar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache de herramientas
+        uses: actions/cache@v4
+        with:
+          path: ~/.herramientas
+          key: herramientas-${{ runner.os }}-${{ hashFiles('rokit.toml') }}
+
+      # Mismas versiones que rokit.toml, compiladas desde crates.io.
+      - name: Instalar herramientas
+        run: |
+          instalar() {
+            cargo install "$1" --version "$2" --locked --root "$HOME/.herramientas" "${@:3}"
+          }
+          instalar stylua 2.7.0 --features luau
+          instalar selene 0.33.0
+          instalar rojo 7.8.1
+          instalar lune 0.11.2
+          echo "$HOME/.herramientas/bin" >> "$GITHUB_PATH"
+
+      - name: Formato
+        run: stylua --check src tests
+
+      - name: Lint
+        run: selene src
+
+      - name: Pruebas del juego
+        run: lune run tests/run
+
+      - name: Pruebas de muster
+        working-directory: vendor/muster
+        run: lune run tests/run
+
+      - name: Construir el lugar
+        run: mkdir -p build && rojo build -o build/desfile.rbxl
+
+      - name: Revisar el lugar
+        run: lune run tests/lugar build/desfile.rbxl
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desfile-rbxl
+          path: build/desfile.rbxl
+          if-no-files-found: error
