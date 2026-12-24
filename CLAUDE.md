@@ -4,8 +4,8 @@
 Cada jugador arma un outfit, desfila y los demás votan. Los looks ganadores
 aparecen en una tienda que vende ropa diseñada por el dueño del repo.
 
-Estado: propuesta. No escribir código del juego hasta que el dueño apruebe
-el diseño.
+Estado: el dueño aprobó el diseño el 24 de diciembre de 2026. La primera
+versión está en `src/` y falta probarla en Studio (ver PRUEBA.md).
 
 Estilo de ropa: PENDIENTE (preguntar antes de diseñar prendas).
 

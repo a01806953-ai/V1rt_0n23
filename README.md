@@ -14,5 +14,6 @@ rokit install
 rojo serve
 ```
 
-- `src/`: código del juego (vacío hasta aprobar el diseño).
+- `src/`: código del juego. Las pruebas están en `tests/` (`lune run tests/run`).
+- [PRUEBA.md](PRUEBA.md): cómo probarlo en Roblox Studio.
 - `vendor/`: librerías copiadas sin cambios. La revisión está en [REVISION.md](REVISION.md).

@@ -17,6 +17,9 @@ llamadas web a servidores externos ni código ofuscado.
 `vendor/SHA256SUMS` guarda la huella de cada archivo copiado, para detectar
 cambios.
 
+La primera versión del juego solo mete **vide** en el lugar. ProfileStore y
+muster quedan en `vendor/`, sin usarse.
+
 ## ProfileStore (guardar datos)
 
 `ProfileStore.luau`, un solo archivo de 2,242 líneas. Guarda un perfil por

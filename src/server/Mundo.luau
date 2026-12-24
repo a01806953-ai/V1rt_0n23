@@ -137,10 +137,13 @@ function Mundo.nuevo(remotoEstado: RemoteEvent, pasarela: BasePart)
 		humanoide.Sit = false
 		humanoide.WalkSpeed = VELOCIDAD_DESFILE
 		modelo:PivotTo(CFrame.lookAt(inicio + arriba, final + arriba))
-		humanoide:MoveTo(final)
-		task.delay(SEGUNDOS_DE_IDA, function()
-			if turnos[id] == turno and humanoide.Parent then
-				humanoide:MoveTo(inicio)
+		-- La orden se repite: el cliente puede cancelarla al desactivar sus controles,
+		-- y MoveTo caduca a los 8 segundos.
+		task.spawn(function()
+			local comienzo = time()
+			while turnos[id] == turno and humanoide.Parent do
+				humanoide:MoveTo(if time() - comienzo < SEGUNDOS_DE_IDA then final else inicio)
+				task.wait(0.25)
 			end
 		end)
 	end

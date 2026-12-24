@@ -1,6 +1,6 @@
 # Diseño: Desfile, primera versión
 
-Estado: **pendiente de aprobación**.
+Estado: **aprobado** el 24 de diciembre de 2026.
 
 ## Para qué
 Un juego de moda en Roblox donde los jugadores se visten según un tema, desfilan
