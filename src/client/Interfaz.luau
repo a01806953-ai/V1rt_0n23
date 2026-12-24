@@ -118,7 +118,7 @@ function Interfaz.crear(vide: any, config: any, remotos: Instance, fuente: () ->
 	local guardarropa: { any } = {
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.fromScale(0.5, 0.98),
-		Size = UDim2.new(0, 480, 0, 240),
+		Size = UDim2.fromOffset(480, 240),
 		BackgroundTransparency = 1,
 		Visible = function()
 			local estado = fuente()
@@ -167,7 +167,7 @@ function Interfaz.crear(vide: any, config: any, remotos: Instance, fuente: () ->
 			estrellas,
 			boton({
 				LayoutOrder = n,
-				Size = UDim2.new(0, 64, 0, 64),
+				Size = UDim2.fromOffset(64, 64),
 				Text = `★\n{n}`,
 				BackgroundColor3 = function()
 					local estado = fuente()
@@ -212,7 +212,7 @@ function Interfaz.crear(vide: any, config: any, remotos: Instance, fuente: () ->
 		create("Frame")({
 			AnchorPoint = Vector2.new(0.5, 1),
 			Position = UDim2.fromScale(0.5, 0.95),
-			Size = UDim2.new(0, 360, 0, 64),
+			Size = UDim2.fromOffset(360, 64),
 			BackgroundTransparency = 1,
 			Visible = function()
 				local estado = fuente()
@@ -223,7 +223,7 @@ function Interfaz.crear(vide: any, config: any, remotos: Instance, fuente: () ->
 		texto({
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5, 0.45),
-			Size = UDim2.new(0, 420, 0, 160),
+			Size = UDim2.fromOffset(420, 160),
 			BackgroundColor3 = FONDO,
 			BackgroundTransparency = 0.15,
 			Visible = function()

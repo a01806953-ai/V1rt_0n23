@@ -1,2 +1,6 @@
 std = "roblox"
 exclude = ["vendor/**"]
+
+[lints]
+# vide junta propiedades e hijos en la misma tabla.
+mixed_table = "allow"

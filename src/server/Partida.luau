@@ -178,7 +178,7 @@ function Partida.listo(self: Partida, id: number, ahora: number)
 	end
 end
 
-function Partida.reaparecio(self: Partida, id: number, ahora: number)
+function Partida.reaparecio(self: Partida, id: number, _ahora: number)
 	if self.vestidos[id] then
 		vestirEnMundo(self, id)
 	end
