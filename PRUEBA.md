@@ -11,8 +11,9 @@ Esta es la primera prueba real, así que anota todo lo que falle.
    no funciona con R6).
 
 ## Probar con 3 jugadores
-En la pestaña **Test**, elige un servidor local con **3 jugadores** y arranca.
-Se abren un servidor y 3 ventanas.
+En el menú desplegable de modos de prueba (junto al botón **Play**), elige
+**Server & Clients**, pon **3** clientes y pulsa **Play** (o F7). Se abren un
+servidor y 3 ventanas. Para cerrar todo, pulsa **End Session**.
 
 | Fase | Qué revisar |
 |---|---|
@@ -29,7 +30,8 @@ Para no esperar los 90 s en cada intento, en Studio abre en el Explorador
 
 ## Qué anotar
 - Mensajes rojos o amarillos en la ventana **Output** (con una captura basta).
-- Prendas que no cargan: busca "no se pudo cambiar la ropa".
+- Prendas que no cargan: en la ventana **Output** del **servidor**, busca
+  "no se pudo cambiar la ropa".
 
 ## Más casos
 - Con **4 jugadores**, cierra la ventana de quien está desfilando: debe pasar al
