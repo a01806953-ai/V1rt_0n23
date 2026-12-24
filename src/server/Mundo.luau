@@ -1,11 +1,13 @@
 --!strict
 -- La parte de la partida que solo existe en Roblox: ropa, pasarela y mensajes.
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterPlayer = game:GetService("StarterPlayer")
 
+local Espera = require("./Espera")
+local Recorrido = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Recorrido")) :: any
+
 local VELOCIDAD_DESFILE = 8
--- Lo que tarda en recorrer la pasarela antes de dar la vuelta.
-local SEGUNDOS_DE_IDA = 5
 
 type Outfit = { [string]: number }
 type Pedido = { outfit: Outfit? } -- sin outfit: devolver el avatar propio
@@ -56,12 +58,11 @@ end
 
 local Mundo = {}
 
-function Mundo.nuevo(remotoEstado: RemoteEvent, pasarela: BasePart)
+-- `alFallar(id)` se llama si no se pudo aplicar el último outfit pedido.
+function Mundo.nuevo(remotoEstado: RemoteEvent, pasarela: BasePart, alFallar: (number) -> ())
 	local bases: { [number]: HumanoidDescription } = {}
 	local pendientes: { [number]: Pedido } = {}
 	local aplicando: { [number]: boolean } = {}
-	-- Cambia cada vez que alguien sube o baja, para descartar caminatas viejas.
-	local turnos: { [number]: number } = {}
 
 	local function personaje(id: number): (Model?, Humanoid?)
 		local jugador = Players:GetPlayerByUserId(id)
@@ -72,8 +73,15 @@ function Mundo.nuevo(remotoEstado: RemoteEvent, pasarela: BasePart)
 
 	local function aplicar(id: number, pedido: Pedido)
 		local jugador = Players:GetPlayerByUserId(id)
-		while jugador and jugador.Parent and not jugador:HasAppearanceLoaded() do
-			task.wait(0.2)
+		if jugador then
+			local cargada = Espera.hasta(function()
+				return jugador:HasAppearanceLoaded() or jugador.Parent == nil
+			end, function()
+				task.wait(0.1)
+			end, 100)
+			if not cargada then
+				warn(`la apariencia de {id} no cargó en 10 s; se intenta vestir de todos modos`)
+			end
 		end
 		local modelo, humanoide = personaje(id)
 		if not (modelo and humanoide and modelo:IsDescendantOf(workspace)) then
@@ -105,6 +113,9 @@ function Mundo.nuevo(remotoEstado: RemoteEvent, pasarela: BasePart)
 				local ok, err = pcall(aplicar, id, siguiente)
 				if not ok then
 					warn(`no se pudo cambiar la ropa de {id}: {err}`)
+					if siguiente.outfit and not pendientes[id] then
+						alFallar(id)
+					end
 				end
 			end
 			aplicando[id] = nil
@@ -121,42 +132,25 @@ function Mundo.nuevo(remotoEstado: RemoteEvent, pasarela: BasePart)
 		pedirRopa(id, {})
 	end
 
+	-- Aquí solo se coloca al personaje; la caminata la hace su cliente (ver Desfile).
 	function mundo.subir(id: number)
-		local turno = (turnos[id] or 0) + 1
-		turnos[id] = turno
 		local modelo, humanoide = personaje(id)
 		if not (modelo and humanoide) then
 			return
 		end
-		local mitad = pasarela.Size.Z / 2 - 2
-		local altura = pasarela.Size.Y / 2
-		local inicio = (pasarela.CFrame * CFrame.new(0, altura, mitad)).Position
-		local final = (pasarela.CFrame * CFrame.new(0, altura, -mitad)).Position
+		local inicio, final = Recorrido.puntos(pasarela)
 		local arriba = Vector3.new(0, 3, 0)
-
 		humanoide.Sit = false
 		humanoide.WalkSpeed = VELOCIDAD_DESFILE
 		modelo:PivotTo(CFrame.lookAt(inicio + arriba, final + arriba))
-		-- La orden se repite: el cliente puede cancelarla al desactivar sus controles,
-		-- y MoveTo caduca a los 8 segundos.
-		task.spawn(function()
-			local comienzo = time()
-			while turnos[id] == turno and humanoide.Parent do
-				humanoide:MoveTo(if time() - comienzo < SEGUNDOS_DE_IDA then final else inicio)
-				task.wait(0.25)
-			end
-		end)
 	end
 
 	function mundo.bajar(id: number)
-		turnos[id] = (turnos[id] or 0) + 1
 		local modelo, humanoide = personaje(id)
 		if not (modelo and humanoide) then
 			return
 		end
 		humanoide.WalkSpeed = StarterPlayer.CharacterWalkSpeed
-		-- Move cancela la caminata pendiente; sin esto volvería a la pasarela.
-		humanoide:Move(Vector3.zero)
 		local salida = workspace:FindFirstChildOfClass("SpawnLocation")
 		if salida then
 			modelo:PivotTo(salida.CFrame + Vector3.new(0, 4, 0))
@@ -173,7 +167,6 @@ function Mundo.nuevo(remotoEstado: RemoteEvent, pasarela: BasePart)
 	function mundo.olvidar(id: number)
 		bases[id] = nil
 		pendientes[id] = nil
-		turnos[id] = nil
 	end
 
 	return mundo

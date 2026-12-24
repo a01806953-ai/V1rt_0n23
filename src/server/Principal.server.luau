@@ -6,13 +6,21 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Ronda = require(Shared:WaitForChild("Ronda"))
+local Espera = require(script.Parent.Espera)
 local Partida = require(script.Parent.Partida)
 local Mundo = require(script.Parent.Mundo)
 
 local remotos = ReplicatedStorage:WaitForChild("Remotos")
-local mundo = Mundo.nuevo(remotos:WaitForChild("Estado"), workspace:WaitForChild("Pasarela") :: BasePart)
+local partida: Partida.Partida
+local mundo = Mundo.nuevo(
+	remotos:WaitForChild("Estado"),
+	workspace:WaitForChild("Pasarela") :: BasePart,
+	function(id: number)
+		partida:falloRopa(id, time())
+	end
+)
 local azar = Random.new()
-local partida = Partida.nueva({
+partida = Partida.nueva({
 	Ronda = Ronda,
 	config = Config,
 	azar = function(n: number)
@@ -28,8 +36,17 @@ local function entrar(jugador: Player)
 		return
 	end
 	presentes[jugador] = true
-	jugador.CharacterAppearanceLoaded:Connect(function()
-		partida:reaparecio(jugador.UserId, time())
+	jugador.CharacterAppearanceLoaded:Connect(function(personaje)
+		local aparecio = Espera.aparicion(function()
+			return personaje:IsDescendantOf(workspace)
+		end, function()
+			return presentes[jugador] == true and jugador.Character == personaje
+		end, function()
+			task.wait(0.1)
+		end, 100)
+		if aparecio then
+			partida:reaparecio(jugador.UserId, time())
+		end
 	end)
 	partida:entrar(jugador.UserId, jugador.DisplayName, time())
 end

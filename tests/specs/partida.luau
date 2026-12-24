@@ -233,4 +233,20 @@ return {
 			check(t.partida:calificar(4, 1, 5, 96) == false)
 		end,
 	},
+	{
+		name = "una prenda que no carga se quita y deja cambiar las demás",
+		run = function()
+			local t = preparar(3)
+			correr(t.partida, 0, 5)
+			t.partida:vestir(1, "Sombrero", HATO, 6)
+			t.partida:vestir(1, "Camiseta", 1711661, 7)
+			t.partida:falloRopa(1, 8)
+			check(t.outfits[1].Camiseta == nil, "sigue la prenda que falló")
+			check(t.outfits[1].Sombrero == HATO)
+			check(t.estados[1].outfit.Camiseta == nil)
+			local veces = t.veces("vestir 1")
+			t.partida:falloRopa(1, 9)
+			check(t.veces("vestir 1") == veces, "no debe quitar más ni reintentar sin fin")
+		end,
+	},
 }

@@ -43,6 +43,8 @@ type Datos = {
 	limite: Limite.Limite,
 	nombres: { [number]: string },
 	outfits: { [number]: Outfit },
+	-- La categoría de la última prenda puesta, para quitarla si no carga.
+	ultima: { [number]: string },
 	-- A quién se le cambió la ropa y hay que devolverle su avatar.
 	vestidos: { [number]: boolean },
 	podio: { Puesto }?,
@@ -60,6 +62,7 @@ function Partida.nueva(deps: Dependencias): Partida
 		limite = Limite.nuevo(deps.config.peticionesPorSegundo, 1),
 		nombres = {},
 		outfits = {},
+		ultima = {},
 		vestidos = {},
 		podio = nil,
 	}
@@ -100,6 +103,7 @@ local function restaurarTodos(self: Partida)
 	end
 	self.vestidos = {}
 	self.outfits = {}
+	self.ultima = {}
 end
 
 -- Ejecuta un cambio en la ronda y reacciona a lo que haya cambiado.
@@ -158,6 +162,7 @@ function Partida.salir(self: Partida, id: number, ahora: number)
 	-- Se olvida antes, para no pedirle nada al mundo sobre alguien que ya no está.
 	self.nombres[id] = nil
 	self.outfits[id] = nil
+	self.ultima[id] = nil
 	self.vestidos[id] = nil
 	self.limite:olvidar(id)
 	aplicar(self, ahora, function()
@@ -208,9 +213,22 @@ function Partida.vestir(self: Partida, id: number, categoria: any, prenda: any, 
 	local outfit = self.outfits[id] or {}
 	outfit[categoria] = prenda
 	self.outfits[id] = outfit
+	self.ultima[id] = if prenda then categoria else nil
 	vestirEnMundo(self, id)
 	enviarA(self, id, ahora)
 	return true
+end
+
+-- El mundo no pudo aplicar el outfit: se quita lo último que se puso y se vuelve a intentar.
+function Partida.falloRopa(self: Partida, id: number, ahora: number)
+	local categoria, outfit = self.ultima[id], self.outfits[id]
+	if not categoria or not outfit or not self.vestidos[id] then
+		return
+	end
+	self.ultima[id] = nil
+	outfit[categoria] = nil
+	vestirEnMundo(self, id)
+	enviarA(self, id, ahora)
 end
 
 function Partida.calificar(self: Partida, id: number, objetivo: any, estrellas: any, ahora: number): boolean

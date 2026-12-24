@@ -48,6 +48,9 @@ jobs:
       - name: Construir el lugar
         run: mkdir -p build && rojo build -o build/desfile.rbxl
 
+      - name: Revisar el lugar
+        run: lune run tests/lugar build/desfile.rbxl
+
       - uses: actions/upload-artifact@v4
         with:
           name: desfile-rbxl

@@ -24,15 +24,16 @@ Se abren un servidor y 3 ventanas.
 
 **Terminado cuando** los 3 completan dos rondas seguidas sin errores.
 
-Para no esperar los 90 s en cada intento, baja `Vestirse` en
-`src/shared/Config.luau`.
+Para no esperar los 90 s en cada intento, en Studio abre en el Explorador
+`ReplicatedStorage > Shared > Config` y baja `Vestirse` antes de arrancar.
 
 ## Qué anotar
 - Mensajes rojos o amarillos en la ventana **Output** (con una captura basta).
 - Prendas que no cargan: busca "no se pudo cambiar la ropa".
 
 ## Más casos
-- Cierra una ventana mientras ese jugador desfila: debe pasar al siguiente.
+- Con **4 jugadores**, cierra la ventana de quien está desfilando: debe pasar al
+  siguiente.
 - Cierra una ventana y deja 2: debe volver a "Esperando jugadores".
 - Reinicia tu personaje mientras te vistes: debe recuperar la ropa elegida.
 

@@ -19,6 +19,9 @@
     "ServerScriptService": {
       "Server": { "$path": "src/server" }
     },
+    "StarterGui": {
+      "$properties": { "ScreenOrientation": "LandscapeSensor" }
+    },
     "StarterPlayer": {
       "StarterPlayerScripts": {
         "Client": { "$path": "src/client" }
@@ -30,7 +33,7 @@
         "$properties": {
           "Anchored": true,
           "Size": [120, 1, 120],
-          "Position": [0, -0.5, 0],
+          "CFrame": [0, -0.5, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
           "Color": [0.16, 0.16, 0.2]
         }
       },
@@ -39,7 +42,7 @@
         "$properties": {
           "Anchored": true,
           "Size": [8, 1, 40],
-          "Position": [0, 0.5, 0],
+          "CFrame": [0, 0.5, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
           "Color": [0.92, 0.9, 0.85]
         }
       },
@@ -48,7 +51,7 @@
         "$properties": {
           "Anchored": true,
           "Size": [8, 1, 8],
-          "Position": [24, 0.5, 0]
+          "CFrame": [24, 0.5, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]
         }
       }
     }

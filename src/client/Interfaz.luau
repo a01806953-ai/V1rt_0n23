@@ -2,6 +2,8 @@
 -- Lo que ve cada jugador. Solo muestra el estado del servidor y le pide cambios.
 local Players = game:GetService("Players")
 
+local Medidas = require("./Medidas")
+
 local FONDO = Color3.fromRGB(28, 28, 36)
 local BOTON = Color3.fromRGB(58, 58, 72)
 local ELEGIDO = Color3.fromRGB(214, 90, 140)
@@ -84,7 +86,7 @@ function Interfaz.crear(vide: any, config: any, remotos: Instance, fuente: () ->
 			BackgroundColor3 = BOTON,
 			TextColor3 = TEXTO,
 			Font = Enum.Font.GothamBold,
-			TextSize = 18,
+			TextSize = 16,
 			create("UICorner")({}),
 		}
 		for clave, valor in propiedades do
@@ -101,7 +103,7 @@ function Interfaz.crear(vide: any, config: any, remotos: Instance, fuente: () ->
 		local propiedades: { [any]: any } = {
 			LayoutOrder = orden,
 			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 0, 40),
+			Size = UDim2.new(1, 0, 0, Medidas.fila),
 			create("UIListLayout")({
 				FillDirection = Enum.FillDirection.Horizontal,
 				HorizontalAlignment = Enum.HorizontalAlignment.Center,
@@ -118,13 +120,16 @@ function Interfaz.crear(vide: any, config: any, remotos: Instance, fuente: () ->
 	local guardarropa: { any } = {
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.fromScale(0.5, 0.98),
-		Size = UDim2.fromOffset(480, 240),
+		Size = UDim2.fromOffset(480, Medidas.altoGuardarropa(#config.categorias)),
 		BackgroundTransparency = 1,
 		Visible = function()
 			local estado = fuente()
 			return fase() == "Vestirse" and estado.compite
 		end,
-		create("UIListLayout")({ SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 6) }),
+		create("UIListLayout")({
+			SortOrder = Enum.SortOrder.LayoutOrder,
+			Padding = UDim.new(0, Medidas.separacion),
+		}),
 	} :: any
 	for orden, categoria in config.categorias do
 		local hijos: { any } = {
@@ -191,7 +196,7 @@ function Interfaz.crear(vide: any, config: any, remotos: Instance, fuente: () ->
 		create("Frame")({
 			AnchorPoint = Vector2.new(0.5, 0),
 			Position = UDim2.fromScale(0.5, 0.02),
-			Size = UDim2.new(0.6, 0, 0, 80),
+			Size = UDim2.new(0.6, 0, 0, Medidas.encabezado),
 			BackgroundColor3 = FONDO,
 			BackgroundTransparency = 0.15,
 			create("UICorner")({}),
