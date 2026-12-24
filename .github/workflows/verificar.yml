@@ -33,10 +33,13 @@ jobs:
           echo "$HOME/.herramientas/bin" >> "$GITHUB_PATH"
 
       - name: Formato
-        run: stylua --check src
+        run: stylua --check src tests
 
       - name: Lint
         run: selene src
+
+      - name: Pruebas del juego
+        run: lune run tests/run
 
       - name: Pruebas de muster
         working-directory: vendor/muster
